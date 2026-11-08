@@ -18,7 +18,7 @@
     "name": "preload-helper"
   },
   "admin.js": {
-    "file": "admin-fu5MGLAV.js",
+    "file": "admin-BJbb51FY.js",
     "name": "admin",
     "src": "admin.js",
     "isEntry": true,
@@ -33,7 +33,7 @@
     ]
   },
   "editor.js": {
-    "file": "editor-0bov6-Mq.js",
+    "file": "editor-DNLA1RjV.js",
     "name": "editor",
     "src": "editor.js",
     "isDynamicEntry": true,

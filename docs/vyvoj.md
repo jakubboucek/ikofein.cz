@@ -118,6 +118,8 @@ npm run build
 
 Jodit tvoří samostatný větší chunk (přibližně 185 kB gzip JS a 36 kB gzip CSS); Vite na jeho velikost upozorňuje, ale dashboard ani veřejné stránky jej nestahují.
 
+Editor načítá plugin `select`, který vyžadují `select-cells` a `inline-popup`. Kontextová nabídka `popup.cells` umožňuje přidávat a mazat řádky/sloupce, slučovat a rozdělovat buňky. Její seznam nahrazuje výchozí položky pomocí `Jodit.atom()`; hlavní lišta zůstává samostatně nastavená.
+
 Pro vývoj spusť `npm run dev`. Vite poslouchá na `http://localhost:5173`, aplikaci dál otevírej na `http://localhost:8080/`. Pevný port a CORS jsou nastavené pro tuto adresu. Plugin zapisuje `www/assets/.vite/nette.json`; tento vývojový marker je vyloučen z Gitu i deploye a Nette Assets jej používá jen v debug režimu. Změny SCSS/JS se načítají přes HMR, změny Latte vyvolají obnovení stránky. Před produkčním buildem zastav dev server; při jeho násilném ukončení může zůstat marker, který odstraní nový build.
 
 Frontend ověřuj ve vlastní instanci Chrome přes MCP; pokud nejsou přímé nástroje dostupné, lze použít Chrome DevTools MCP CLI přes `npm exec --yes --package=chrome-devtools-mcp -- chrome-devtools …`. Recykluj záložky a ponech samostatnou pro MailDev. Kontroluj obě jazykové verze, mobil, tisk, klávesnici galerie, konzoli/CSP, přihlášení/reset a ukládání editoru. Testovací obsah po ověření obnov se zachováním historie.

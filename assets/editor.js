@@ -5,6 +5,7 @@ import 'jodit/esm/plugins/justify/justify.js';
 import 'jodit/esm/plugins/paste/paste.js';
 import 'jodit/esm/plugins/paste-from-word/paste-from-word.js';
 import 'jodit/esm/plugins/resize-cells/resize-cells.js';
+import 'jodit/esm/plugins/select/select.js';
 import 'jodit/esm/plugins/select-cells/select-cells.js';
 import 'jodit/esm/plugins/table-keyboard-navigation/table-keyboard-navigation.js';
 import 'jodit/esm/plugins/source/source.js';
@@ -27,6 +28,11 @@ export function initializeEditors(textareas) {
                 buttonsSM: buttons,
                 buttonsXS: buttons,
                 height: 400,
+                toolbarInline: true,
+                toolbarInlineForSelection: false,
+                popup: {
+                    cells: Jodit.atom(['addrow', 'addcolumn', 'merge', 'splitv', 'deleteTable']),
+                },
                 sourceEditor: 'area',
                 beautifyHTML: false,
                 cleanHTML: {
