@@ -11,6 +11,7 @@ export default defineConfig({
     ],
     publicDir: false,
     build: {
+        target: ['chrome111', 'edge111', 'firefox114', 'safari14'],
         emptyOutDir: true,
     },
     server: {

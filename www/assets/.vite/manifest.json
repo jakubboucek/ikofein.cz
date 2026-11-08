@@ -18,7 +18,7 @@
     "name": "preload-helper"
   },
   "admin.js": {
-    "file": "admin-BY7GEtqy.js",
+    "file": "admin-fu5MGLAV.js",
     "name": "admin",
     "src": "admin.js",
     "isEntry": true,
@@ -29,11 +29,11 @@
       "editor.js"
     ],
     "css": [
-      "admin-82OQbp6b.css"
+      "admin-Rj2l4_AG.css"
     ]
   },
   "editor.js": {
-    "file": "editor-CuvgL888.js",
+    "file": "editor-0bov6-Mq.js",
     "name": "editor",
     "src": "editor.js",
     "isDynamicEntry": true,
@@ -41,11 +41,11 @@
       "admin.js"
     ],
     "css": [
-      "editor-CNHkFuUJ.css"
+      "editor-BwOa7G09.css"
     ]
   },
   "front.js": {
-    "file": "front-DJQaXOoH.js",
+    "file": "front-BLrnrKny.js",
     "name": "front",
     "src": "front.js",
     "isEntry": true,
@@ -56,7 +56,7 @@
       "gallery.js"
     ],
     "css": [
-      "front-Day6eWVo.css"
+      "front-Br36TVoA.css"
     ],
     "assets": [
       "titilliumweb-bold-webfont-eo0OOu1S.woff2",

@@ -104,6 +104,8 @@ Jde výhradně o lokální testovací přihlašovací údaje. Databáze ani tent
 
 ## Sestavení frontendu
 
+Produkční build aplikace i monitoringu cílí na Safari 14, Chrome/Edge 111 a Firefox 114. Cíl překladu syntaxe automaticky nedoplňuje chybějící API; kompatibilitu editoru je nutné ověřit také v cílovém Safari.
+
 Node/npm se spouštějí na hostu přes `nvm`, verzi určuje `.nvmrc`. PHP a databáze zůstávají v Dockeru. Závislosti jsou zamčené v `package-lock.json`; zdroje v `assets/`, konfigurace ve `vite.config.js`. Produkční výstupy `www/assets/` včetně `.vite/manifest.json` jsou verzované. Po změně zdrojů nebo závislostí je přegeneruj a commituj společně se zdroji; čistý checkout tak obsahuje hotový build:
 
 ```sh
