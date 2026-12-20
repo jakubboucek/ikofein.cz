@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "5d38d5472ba5d9bb9b0a1d929004f6e8",
+    "content-hash": "6ddbd2bbd0860bb72ff38d2e2ceaa7b7",
     "packages": [
         {
             "name": "jakubboucek/hydrator",

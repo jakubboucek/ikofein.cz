@@ -8,7 +8,7 @@
     "require": {
         "php": "^8.5",
         "jakubboucek/hydrator": "^0.7.0",
-        "latte/latte": "^3.1",
+        "latte/latte": "^3.1.11",
         "nette/application": "^3.3",
         "nette/assets": "^1.0",
         "nette/bootstrap": "^3.3",
