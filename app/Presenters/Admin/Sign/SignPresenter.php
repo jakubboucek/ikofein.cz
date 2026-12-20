@@ -204,7 +204,8 @@ class SignPresenter extends Nette\Application\UI\Presenter
             }
         }
         $this->flashMessage(
-            'Pokud účet existuje a nebyl překročen limit žádostí, obdržíte e-mail s odkazem platným jednu hodinu. Nový odkaz nahrazuje předchozí.',
+            'Pokud účet existuje a nebyl překročen limit žádostí, obdržíte e-mail s odkazem platným jednu hodinu. '
+            . 'Nový odkaz nahrazuje předchozí.',
             'success',
         );
         $this->redirect('this');
@@ -258,7 +259,10 @@ class SignPresenter extends Nette\Application\UI\Presenter
                 ->setFrom('no-reply@ikofein.cz', 'Kofein automat')
                 ->addTo($email)
                 ->setSubject('Heslo k webu ikofein.cz bylo změněno')
-                ->setBody('Vaše heslo bylo změněno a předchozí přihlášení zneplatněna. Pokud jste změnu neprovedli, kontaktujte správce webu.');
+                ->setBody(
+                    'Vaše heslo bylo změněno a předchozí přihlášení zneplatněna. '
+                    . 'Pokud jste změnu neprovedli, kontaktujte správce webu.',
+                );
             $this->mailer->send($mail);
         } catch (Mail\SendException) {
             \Tracy\Debugger::log('Password change notification delivery failed.', \Tracy\ILogger::ERROR);
