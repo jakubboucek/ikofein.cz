@@ -30,8 +30,7 @@
         "nette/phpstan-rules": "^1.0",
         "nette/tester": "^2.6",
         "phpstan/phpstan": "^2.3",
-        "phpstan/phpstan-deprecation-rules": "^2.0",
-        "rector/rector": "^2.7"
+        "phpstan/phpstan-deprecation-rules": "^2.0"
     },
     "autoload": {
         "classmap": [
@@ -53,8 +52,6 @@
     "scripts": {
         "latte-lint": "latte-lint app",
         "phpstan": "phpstan analyse -c phpstan.neon --level 8 app",
-        "rector": "rector process",
-        "rector:check": "rector process --dry-run",
         "test": "tester -s tests"
     }
 }

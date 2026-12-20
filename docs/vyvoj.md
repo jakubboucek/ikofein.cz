@@ -74,7 +74,7 @@ PHPStan 2 používá úroveň 8 nad `app/`. V `phpstan.neon` se ručně načíta
 
 Lokální databáze obsahuje testovací data, která lze při testování měnit. Samostatná další testovací databáze není nutná. PHPStan databázi nepotřebuje.
 
-PHPStan, Rector a Tester jsou vývojové závislosti. Po instalaci s `--no-dev` je pro lokální kontroly obnov příkazem `docker compose exec web composer install`. Úrovně PHPStanu vyšší než 8 nejsou součástí projektové kontroly.
+PHPStan a Tester jsou vývojové závislosti. Po instalaci s `--no-dev` je pro lokální kontroly obnov příkazem `docker compose exec web composer install`. Úrovně PHPStanu vyšší než 8 nejsou součástí projektové kontroly.
 
 HTTP integrační testy vyžadují běžící Apache ve službě `web` a rozšíření `curl`. Zevnitř kontejneru volají `http://localhost` (port 80). Ověřují ochranu formuláře proti cizímu originu, fallback `_nss` pro starší prohlížeče a otevření resetovacích odkazů bez spotřebování tokenu. Rozšíření `curl` je vývojový požadavek Composeru; projektový PHP image jej obsahuje.
 
@@ -85,12 +85,6 @@ HTTP integrační testy vyžadují běžící Apache ve službě `web` a rozší
 `tests/FormData.phpt` ověřuje mapování skutečných controls do typovaných tříd `FormData`, včetně prázdných řetězců a nezaškrtnutých checkboxů, a shodu s typy argumentů handlerů.
 
 Současné šablony a databázové řádky používají dynamické vlastnosti. `universalObjectCratesClasses` v `phpstan.neon` proto povoluje tyto vlastnosti pro `Nette\Application\UI\Template`, `Nette\Bridges\ApplicationLatte\Template` a `Nette\Database\Table\ActiveRow`. Jejich názvy a hodnoty nejsou tímto nastavením typově ověřované; pro ostatní objekty kontrola vlastností zůstává aktivní.
-
-### Rector a entity
-
-`rector.php` používá pravidla do PHP 8.5 nad `app/` a `www/`, včetně odstranění mrtvého kódu a zjednodušování konstrukcí. Návrhy zobrazí `docker compose exec -T web composer rector:check`, změny aplikuje `docker compose exec -T web composer rector`. Zachovává čtyři mezery. Záměrně nemění kontroly `null` na `instanceof` ani statické pomocné metody na instanční; výsledek vždy projdi z hlediska čitelnosti a ověř testy a PHPStanem.
-
-Pro `app/Entity` je vypnuto pouze pravidlo `RestoreDefaultNullToNullableTypePropertyRector`, podle [README hydratoru](https://github.com/jakubboucek/hydrator/blob/v0.7.1/README.md#rector-configuration). Ostatní pravidla se na entity vztahují. Pokud vzniknou entity nebo jejich společné předky mimo tento adresář, rozšiř výjimku i na ně. Samotné rozhraní `Entity` před doplněním výchozího `null` nechrání a výjimka neodstraní hodnoty doplněné dříve.
 
 ### Účet pro ruční testování
 

@@ -26,7 +26,7 @@ Web restaurace Kofein používá PHP 8.5, Nette Application/Forms 3.3, Nette HTT
 - Veřejný kořen je `www/`, nikoli kořen repozitáře. `temp/` a `log/` musí být zapisovatelné.
 - Frontendové zdroje jsou v `assets/`, produkční build včetně manifestu je verzovaný v `www/assets/`. Po změně zdrojů nebo závislostí spusť `npm run build` a commituj i přegenerované výstupy. Node určuje `.nvmrc`; build spouštěj na hostu přes `nvm`. Podrobnosti jsou v [návodu](docs/vyvoj.md#sestavení-frontendu).
 - Obsah má aktivní verzi `current` a historické kopie. Zachovej historii a invalidaci cache při změnách modelu `PostManager`.
-- `App\Entity\Post` slouží i pro partial update: nepřidávej výchozí hodnoty vlastností a šablonám předávej pouze úplně hydratované entity. Viz [datový model](docs/architektura.md#obsah-a-databáze) a [ochrana entit před Rectorem](docs/vyvoj.md#rector-a-entity).
+- `App\Entity\Post` slouží i pro partial update: nepřidávej výchozí hodnoty vlastností a šablonám předávej pouze úplně hydratované entity. Viz [datový model](docs/architektura.md#obsah-a-databáze).
 - Lokální databáze je testovací a její data lze při testování libovolně měnit; další testovací databáze není nutná.
 - SQL migrace jsou v `migrations/structures/`, integrační testy `Nette\Tester\TestCase` v `tests/` (spuštění `composer test` v Dockeru). Kompletní výchozí schéma ani seed nejsou v repozitáři. Frontend se ověřuje buildem a v Chrome; PHPStan se spouští pomocí Composeru.
 - Uložení obsahu i obnova hesla odesílají e-mail přes Nette Mailer. Výchozí SMTP míří do lokálního MailDev (`http://localhost:1080/`); produkční konfigurace přepíná na sendmail pomocí `mail.smtp: false`.
