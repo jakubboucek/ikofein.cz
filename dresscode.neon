@@ -1,6 +1,15 @@
 use:
     - perCs
 
+    - cleanup
+    # - compilerOptimizations
+    # - correctness
+    # - deprecations
+    # - modernizations
+    # - types
+
+    # - upgrade-nette # needs the package dresscode/upgrade-nette
+
 typeAnalysis: phpstan
 nameResolution: certain
 cacheDir: temp/dresscode

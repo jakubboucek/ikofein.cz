@@ -12,7 +12,6 @@ use Latte;
 use Nette;
 use Nette\Application\Attributes\Persistent;
 use Nette\Application\UI;
-use Nette\Forms\Control;
 use Nette\Forms\Controls\TextInput;
 use Nette\Mail;
 use Nette\Security\SimpleIdentity;
