@@ -5,7 +5,7 @@ use:
     - compilerOptimizations
     - correctness
     - deprecations
-    # - modernizations
+    - modernizations
     # - types
 
     # - upgrade-nette # needs the package dresscode/upgrade-nette

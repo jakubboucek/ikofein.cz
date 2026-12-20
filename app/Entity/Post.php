@@ -21,9 +21,8 @@ final class Post implements Entity
     public int $createdBy;
     public ?string $techNote;
 
-    public function isPublished(?DateTimeImmutable $time = null): bool
+    public function isPublished(DateTimeImmutable $time = new DateTimeImmutable()): bool
     {
-        $time ??= new DateTimeImmutable();
         return $this->publishedFrom !== null && !$this->isPlanned($time) && !$this->isExpired($time);
     }
 

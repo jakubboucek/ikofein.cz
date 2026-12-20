@@ -82,11 +82,7 @@ class UserManager implements Nette\Security\Authenticator
             ->database
             ->table(self::TableName)
             ->where(self::ColumnEmail, $email)
-            ->fetch();
-
-        if ($row === null) {
-            throw new UserNotFoundException("User \"$email\" not found");
-        }
+            ->fetch() ?? throw new UserNotFoundException("User \"$email\" not found");
 
         return $row;
     }

@@ -8,7 +8,7 @@ $container = App\Bootstrap::boot()->createContainer();
 Tester\Environment::setup();
 $directory = __DIR__ . '/../temp/tester';
 if (!is_dir($directory)) {
-    mkdir($directory, 0777, true);
+    mkdir($directory, 0o777, true);
 }
 Tester\Environment::lock('database', $directory);
 
