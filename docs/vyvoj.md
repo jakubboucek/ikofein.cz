@@ -75,7 +75,7 @@ PHPStan 2 používá úroveň 8 nad `app/`. V `phpstan.neon` se ručně načíta
 
 Lokální databáze obsahuje testovací data, která lze při testování měnit. Samostatná další testovací databáze není nutná. PHPStan databázi nepotřebuje.
 
-Styl PHP kódu hlídá DressCode podle `dresscode.neon`: standard `perCs` (PER Coding Style, čtyři mezery) se sadami `cleanup`, `compilerOptimizations` a `correctness`, konstanty v PascalCase a povinné `declare(strict_types=1)`. Kontroluje `app/`, `tests/` (včetně `.phpt`), `www/index.php` a `www/deployment.php`. `composer cs` porušení vypíše, `composer cs:fix` je opraví. Další sady se zapínají postupně; plánované jsou v konfiguraci zakomentované. DressCode se instaluje ve vývojové verzi (`^1.5@dev`).
+Styl PHP kódu hlídá DressCode podle `dresscode.neon`: standard `perCs` (PER Coding Style, čtyři mezery) se sadami `cleanup`, `compilerOptimizations`, `correctness` a `deprecations`, konstanty v PascalCase a povinné `declare(strict_types=1)`. Kontroluje `app/`, `tests/` (včetně `.phpt`), `www/index.php` a `www/deployment.php`. `composer cs` porušení vypíše, `composer cs:fix` je opraví. Další sady se zapínají postupně; plánované jsou v konfiguraci zakomentované. DressCode se instaluje ve vývojové verzi (`^1.5@dev`).
 
 PHPStan, DressCode a Tester jsou vývojové závislosti. Po instalaci s `--no-dev` je pro lokální kontroly obnov příkazem `docker compose exec web composer install`. Úrovně PHPStanu vyšší než 8 nejsou součástí projektové kontroly.
 
