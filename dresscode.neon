@@ -2,7 +2,7 @@ use:
     - perCs
 
     - cleanup
-    # - compilerOptimizations
+    - compilerOptimizations
     # - correctness
     # - deprecations
     # - modernizations
