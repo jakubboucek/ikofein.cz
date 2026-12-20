@@ -6,7 +6,7 @@ use:
     - correctness
     - deprecations
     - modernizations
-    # - types
+    - types
 
     # - upgrade-nette # needs the package dresscode/upgrade-nette
 
