@@ -1,6 +1,6 @@
 {
   "../node_modules/photoswipe/dist/photoswipe.esm.js": {
-    "file": "photoswipe.esm-CYiGMuLV.js",
+    "file": "photoswipe.esm-C5Xh8Yzi.js",
     "name": "photoswipe.esm",
     "src": "../node_modules/photoswipe/dist/photoswipe.esm.js",
     "isDynamicEntry": true
@@ -13,27 +13,27 @@
     "file": "header-logo-C2fpsMk4.png",
     "src": "../www/img/layout/header-logo.png"
   },
-  "_preload-helper-BEeJrdAL.js": {
-    "file": "preload-helper-BEeJrdAL.js",
+  "_preload-helper-Cu0GhxO_.js": {
+    "file": "preload-helper-Cu0GhxO_.js",
     "name": "preload-helper"
   },
   "admin.js": {
-    "file": "admin-CiCRc3oP.js",
+    "file": "admin-xD38WYeY.js",
     "name": "admin",
     "src": "admin.js",
     "isEntry": true,
     "imports": [
-      "_preload-helper-BEeJrdAL.js"
+      "_preload-helper-Cu0GhxO_.js"
     ],
     "dynamicImports": [
       "editor.js"
     ],
     "css": [
-      "admin-Rj2l4_AG.css"
+      "admin-D5SX5pvF.css"
     ]
   },
   "editor.js": {
-    "file": "editor-DQHoCxCb.js",
+    "file": "editor-CKUAeUaN.js",
     "name": "editor",
     "src": "editor.js",
     "isDynamicEntry": true,
@@ -41,16 +41,16 @@
       "admin.js"
     ],
     "css": [
-      "editor-BwOa7G09.css"
+      "editor-ZmJrz9ce.css"
     ]
   },
   "front.js": {
-    "file": "front-B_TKvMUP.js",
+    "file": "front-DQgOp2KO.js",
     "name": "front",
     "src": "front.js",
     "isEntry": true,
     "imports": [
-      "_preload-helper-BEeJrdAL.js"
+      "_preload-helper-Cu0GhxO_.js"
     ],
     "dynamicImports": [
       "gallery.js"
@@ -64,12 +64,12 @@
     ]
   },
   "gallery.js": {
-    "file": "gallery-CufrB04c.js",
+    "file": "gallery-CKEF1l4m.js",
     "name": "gallery",
     "src": "gallery.js",
     "isDynamicEntry": true,
     "imports": [
-      "_preload-helper-BEeJrdAL.js"
+      "_preload-helper-Cu0GhxO_.js"
     ],
     "dynamicImports": [
       "../node_modules/photoswipe/dist/photoswipe.esm.js"
