@@ -55,7 +55,7 @@
 
     <section>
         <h1>{ifset #h1}{include h1}{else}Kofein restaurant{/ifset}</h1>
-        {ifset $readyForPost}{control post 'alert', $lang, 'alert'}{/ifset}
+        {ifset $readyForPost}{control post, 'alert', $lang, 'alert'}{/ifset}
 
         <article>
             {include content}
