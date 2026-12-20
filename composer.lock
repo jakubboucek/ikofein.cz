@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "6ddbd2bbd0860bb72ff38d2e2ceaa7b7",
+    "content-hash": "04a21199a70c7deaabd2484c3d18661b",
     "packages": [
         {
             "name": "jakubboucek/hydrator",
@@ -1785,6 +1785,125 @@
             "published-time": "2026-12-15T14:41:26+00:00"
         },
         {
+            "name": "dresscode/upgrade-nette",
+            "version": "dev-master",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/dg/dresscode-upgrade-nette.git",
+                "reference": "a40f95e3912dd9a4112be1fbc3df6202004067a9"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/dg/dresscode-upgrade-nette/zipball/a40f95e3912dd9a4112be1fbc3df6202004067a9",
+                "reference": "a40f95e3912dd9a4112be1fbc3df6202004067a9",
+                "shasum": ""
+            },
+            "require": {
+                "dresscode/dresscode": "^1.5",
+                "php": "8.4 - 8.6"
+            },
+            "require-dev": {
+                "latte/latte": "^3.1",
+                "nette/application": "^3.2",
+                "nette/assets": "^1.0",
+                "nette/bootstrap": "^3.3",
+                "nette/caching": "^3.4",
+                "nette/command-line": "^2.0",
+                "nette/component-model": "^4.0",
+                "nette/database": "^3.2",
+                "nette/di": "^3.2",
+                "nette/forms": "^3.2",
+                "nette/http": "^3.3",
+                "nette/mail": "^4.2",
+                "nette/neon": "^3.4 || ^4.0",
+                "nette/php-generator": "^4.2",
+                "nette/phpstan-rules": "^1.0",
+                "nette/robot-loader": "^4.1",
+                "nette/routing": "^3.1",
+                "nette/schema": "^1.3",
+                "nette/security": "^3.2",
+                "nette/tester": "^2.6",
+                "nette/utils": "^4.0",
+                "phpstan/extension-installer": "^1.4",
+                "phpstan/phpstan": "^2.2",
+                "tracy/tracy": "^2.12"
+            },
+            "default-branch": true,
+            "type": "dresscode-plugin",
+            "extra": {
+                "dresscode": {
+                    "plugin": "DressCodeUpgrade\\Nette\\Plugin",
+                    "packages": [
+                        "latte/latte",
+                        "nette/application",
+                        "nette/assets",
+                        "nette/bootstrap",
+                        "nette/caching",
+                        "nette/command-line",
+                        "nette/component-model",
+                        "nette/database",
+                        "nette/di",
+                        "nette/forms",
+                        "nette/http",
+                        "nette/mail",
+                        "nette/neon",
+                        "nette/php-generator",
+                        "nette/robot-loader",
+                        "nette/routing",
+                        "nette/schema",
+                        "nette/security",
+                        "nette/tester",
+                        "nette/utils",
+                        "tracy/tracy"
+                    ],
+                    "upgrading-dir": "upgrading"
+                },
+                "branch-alias": {
+                    "dev-master": "1.0-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "DressCodeUpgrade\\Nette\\": "src"
+                },
+                "classmap": [
+                    "src/"
+                ]
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "David Grudl",
+                    "homepage": "https://davidgrudl.com"
+                }
+            ],
+            "description": "👔 DressCode Upgrade for Nette: rewrites code written for older Nette, Latte and Tracy to the current API, annotations included, and reports the rest with what to write instead.",
+            "homepage": "https://dresscode.run/upgrading-nette",
+            "keywords": [
+                "attributes",
+                "codemod",
+                "deprecations",
+                "dresscode",
+                "latte",
+                "migration",
+                "nette",
+                "rector",
+                "refactoring",
+                "tracy",
+                "upgrade",
+                "upgrading"
+            ],
+            "support": {
+                "issues": "https://github.com/dg/dresscode-upgrade-nette/issues",
+                "source": "https://github.com/dg/dresscode-upgrade-nette/tree/master"
+            },
+            "time": "2026-11-23T17:04:22+00:00",
+            "published-time": "2026-11-23T17:04:36+00:00"
+        },
+        {
             "name": "ergebnis/composer-normalize",
             "version": "2.59.0",
             "source": {
@@ -2943,7 +3062,8 @@
     "aliases": [],
     "minimum-stability": "stable",
     "stability-flags": {
-        "dresscode/dresscode": 20
+        "dresscode/dresscode": 20,
+        "dresscode/upgrade-nette": 20
     },
     "prefer-stable": false,
     "prefer-lowest": false,

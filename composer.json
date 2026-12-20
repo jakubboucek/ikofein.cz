@@ -27,6 +27,7 @@
     "require-dev": {
         "ext-curl": "*",
         "dresscode/dresscode": "^1.5@dev",
+        "dresscode/upgrade-nette": "^1.0@dev",
         "ergebnis/composer-normalize": "^2.44",
         "nette/phpstan-rules": "^1.0",
         "nette/tester": "^2.6",

@@ -8,7 +8,7 @@ use:
     - modernizations
     - types
 
-    # - upgrade-nette # needs the package dresscode/upgrade-nette
+    - upgrade-nette
 
 typeAnalysis: phpstan
 nameResolution: certain
