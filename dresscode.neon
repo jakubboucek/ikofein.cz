@@ -3,7 +3,7 @@ use:
 
     - cleanup
     - compilerOptimizations
-    # - correctness
+    - correctness
     # - deprecations
     # - modernizations
     # - types
