@@ -10,8 +10,8 @@ final readonly class SignInFormData
 {
     public function __construct(
         public string $email,
-        #[SensitiveParameter] public string $password,
+        #[SensitiveParameter]
+        public string $password,
         public bool $remember,
-    ) {
-    }
+    ) {}
 }

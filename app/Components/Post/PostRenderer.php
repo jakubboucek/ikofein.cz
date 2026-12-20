@@ -14,8 +14,7 @@ class PostRenderer extends Control
 {
     public function __construct(
         private readonly Model\PostManager $postManager,
-    ) {
-    }
+    ) {}
 
 
     /**

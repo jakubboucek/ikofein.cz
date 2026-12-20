@@ -26,8 +26,7 @@ final class PostTest extends TestCase
 
     public function __construct(
         private readonly Container $container,
-    ) {
-    }
+    ) {}
 
     protected function setUp(): void
     {
@@ -36,10 +35,16 @@ final class PostTest extends TestCase
         $this->container->getByType(User::class)->login(new SimpleIdentity(1, 'admin'));
         $this->key = 'test' . bin2hex(random_bytes(6));
         $this->db->table('post')->insert([
-            'key' => $this->key, 'version' => 'current', 'hash' => 'original',
-            'title' => 'Test post', 'content_cs' => 'Český text', 'content_en' => 'English text',
-            'published_from' => '2020-01-01 00:00:00', 'published_to' => '2099-01-01 00:00:00',
-            'created_by' => 1, 'tech_note' => null,
+            'key' => $this->key,
+            'version' => 'current',
+            'hash' => 'original',
+            'title' => 'Test post',
+            'content_cs' => 'Český text',
+            'content_en' => 'English text',
+            'published_from' => '2020-01-01 00:00:00',
+            'published_to' => '2099-01-01 00:00:00',
+            'created_by' => 1,
+            'tech_note' => null,
         ]);
     }
 
@@ -58,7 +63,7 @@ final class PostTest extends TestCase
         Assert::null($original->techNote);
         Assert::same($this->key, $this->posts->getPosts()[$this->key]->key);
 
-        $changes = new Post;
+        $changes = new Post();
         $changes->contentCs = 'Změna';
         $changes->publishedTo = null;
         $changes->key = 'ignored';
@@ -81,9 +86,9 @@ final class PostTest extends TestCase
 
     public function testEmptyUpdateAndRapidHistory(): void
     {
-        $this->posts->save($this->key, new Post);
+        $this->posts->save($this->key, new Post());
         Assert::same(1, $this->db->table('post')->where('key', $this->key)->count('*'));
-        $changes = new Post;
+        $changes = new Post();
         $changes->contentEn = 'First';
         $first = $this->posts->save($this->key, $changes);
         $changes->contentEn = 'Second';
@@ -97,11 +102,11 @@ final class PostTest extends TestCase
     public function testCacheInvalidation(): void
     {
         Assert::same('Český text', $this->posts->getCachedPublishedPost($this->key)->contentCs);
-        $changes = new Post;
+        $changes = new Post();
         $changes->contentCs = 'Updated';
         $this->posts->save($this->key, $changes);
         Assert::same('Updated', $this->posts->getCachedPublishedPost($this->key)->contentCs);
-        $changes = new Post;
+        $changes = new Post();
         $changes->publishedFrom = null;
         $this->posts->save($this->key, $changes);
         Assert::null($this->posts->getCachedPublishedPost($this->key));
@@ -114,7 +119,7 @@ final class PostTest extends TestCase
     {
         $this->db->table('post')->where('key', $this->key)->delete();
         Assert::null($this->posts->tryFindPostByKey($this->key));
-        $changes = new Post;
+        $changes = new Post();
         $changes->title = 'Missing';
         Assert::exception(fn() => $this->posts->save($this->key, $changes), PostNotFoundException::class);
         Assert::same(0, $this->db->table('post')->where('key', $this->key)->count('*'));
@@ -123,7 +128,7 @@ final class PostTest extends TestCase
     /** @dataProvider publicationCases */
     public function testPublication(?string $from, ?string $to, bool $published, bool $planned, bool $expired): void
     {
-        $post = new Post;
+        $post = new Post();
         $post->publishedFrom = $from === null ? null : new DateTimeImmutable($from);
         $post->publishedTo = $to === null ? null : new DateTimeImmutable($to);
         $now = new DateTimeImmutable('2026-01-01 12:00:00');

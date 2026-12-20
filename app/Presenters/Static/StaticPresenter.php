@@ -19,7 +19,7 @@ class StaticPresenter extends Nette\Application\UI\Presenter
 
     private const array Langs = [
         'en' => 'en-US',
-        'cs' => 'cs-CZ'
+        'cs' => 'cs-CZ',
     ];
 
     private const array PageMap = [
@@ -140,7 +140,7 @@ class StaticPresenter extends Nette\Application\UI\Presenter
             $queryParameters + [
                 'lang' => $lang,
                 'page' => $page,
-            ]
+            ],
         );
     }
 
@@ -153,7 +153,7 @@ class StaticPresenter extends Nette\Application\UI\Presenter
             throw new PageNotFoundException("Unknown lang '$lang' in Langs");
         }
 
-        return (int)$langKey;
+        return (int) $langKey;
     }
 
     private function getBrowserLang(): ?string

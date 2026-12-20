@@ -13,8 +13,7 @@ final readonly class PasswordReset
     public function __construct(
         private Explorer $database,
         private Passwords $passwords,
-    ) {
-    }
+    ) {}
 
     /** @return array{email: string, token: string}|null */
     public function request(string $email, string $ip): ?array
@@ -35,7 +34,10 @@ final readonly class PasswordReset
                 return null;
             }
             $now = gmdate('Y-m-d H:i:s');
-            if ($row->reset_requested_at !== null && (string) $row->reset_requested_at > gmdate('Y-m-d H:i:s', time() - 60)) {
+            if (
+                $row->reset_requested_at !== null
+                && (string) $row->reset_requested_at > gmdate('Y-m-d H:i:s', time() - 60)
+            ) {
                 return null;
             }
             $selector = self::encode(random_bytes(16));
@@ -51,7 +53,8 @@ final readonly class PasswordReset
     }
 
     public function verify(
-        #[SensitiveParameter] string $token,
+        #[SensitiveParameter]
+        string $token,
         string $ip,
     ): void {
         $this->checkAttempt($ip);
@@ -59,8 +62,10 @@ final readonly class PasswordReset
     }
 
     public function complete(
-        #[SensitiveParameter] string $token,
-        #[SensitiveParameter] string $password,
+        #[SensitiveParameter]
+        string $token,
+        #[SensitiveParameter]
+        string $password,
         string $ip,
     ): string {
         $this->checkAttempt($ip);
@@ -81,7 +86,8 @@ final readonly class PasswordReset
     }
 
     public function cancel(
-        #[SensitiveParameter] string $token,
+        #[SensitiveParameter]
+        string $token,
         string $ip,
     ): void {
         $this->checkAttempt($ip);
@@ -97,11 +103,12 @@ final readonly class PasswordReset
 
     /** @return array{id: int, email: string, auth_version: int} */
     private function find(
-        #[SensitiveParameter] string $token,
+        #[SensitiveParameter]
+        string $token,
         bool $lock = false,
     ): array {
         if (!preg_match('/\A([A-Za-z0-9_-]{22})\.([A-Za-z0-9_-]{43})\z/', $token, $parts)) {
-            throw new InvalidPasswordResetException;
+            throw new InvalidPasswordResetException();
         }
         self::decode($parts[1]);
         $verifier = self::decode($parts[2]);
@@ -109,10 +116,12 @@ final readonly class PasswordReset
             'SELECT * FROM `user` WHERE reset_selector = ?' . ($lock ? ' FOR UPDATE' : ''),
             $parts[1],
         )->fetch();
-        if (!$row || $row->reset_hash === null || $row->reset_expires_at === null
+        if (
+            !$row || $row->reset_hash === null || $row->reset_expires_at === null
             || (string) $row->reset_expires_at <= gmdate('Y-m-d H:i:s')
-            || !hash_equals($row->reset_hash, self::encode(hash('sha256', $verifier, true)))) {
-            throw new InvalidPasswordResetException;
+            || !hash_equals($row->reset_hash, self::encode(hash('sha256', $verifier, true)))
+        ) {
+            throw new InvalidPasswordResetException();
         }
         return [
             'id' => $row->id,
@@ -124,7 +133,7 @@ final readonly class PasswordReset
     private function checkAttempt(string $ip): void
     {
         if (!$this->allow('verify-ip:' . $ip, 60, 900)) {
-            throw new InvalidPasswordResetException;
+            throw new InvalidPasswordResetException();
         }
     }
 
@@ -134,11 +143,12 @@ final readonly class PasswordReset
     }
 
     private static function decode(
-        #[SensitiveParameter] string $encoded,
+        #[SensitiveParameter]
+        string $encoded,
     ): string {
         $bytes = base64_decode(strtr($encoded, '-_', '+/'), true);
         if ($bytes === false || self::encode($bytes) !== $encoded) {
-            throw new InvalidPasswordResetException;
+            throw new InvalidPasswordResetException();
         }
         return $bytes;
     }
@@ -150,9 +160,14 @@ final readonly class PasswordReset
         return $this->database->transaction(function () use ($key, $now, $limit, $seconds): bool {
             $this->database->query('DELETE FROM `password_reset_limit` WHERE `window_start` < ?', $now - 86400);
             $this->database->query('INSERT IGNORE INTO `password_reset_limit`', [
-                'key' => $key, 'window_start' => $now, 'attempts' => 0,
+                'key' => $key,
+                'window_start' => $now,
+                'attempts' => 0,
             ]);
-            $row = $this->database->query('SELECT * FROM `password_reset_limit` WHERE `key` = ? FOR UPDATE', $key)->fetch();
+            $row = $this
+                ->database
+                ->query('SELECT * FROM `password_reset_limit` WHERE `key` = ? FOR UPDATE', $key)
+                ->fetch();
             if (!$row) {
                 return false;
             }

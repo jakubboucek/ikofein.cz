@@ -4,26 +4,16 @@ declare(strict_types=1);
 
 namespace App\Model;
 
-class DuplicateNameException extends \Exception
-{
-}
+class DuplicateNameException extends \Exception {}
 
 
-class PostException extends \Exception
-{
-}
+class PostException extends \Exception {}
 
 
-class PostNotFoundException extends PostException
-{
-}
+class PostNotFoundException extends PostException {}
 
 
-class PageNotFoundException extends \RuntimeException
-{
-}
+class PageNotFoundException extends \RuntimeException {}
 
 
-class UserNotFoundException extends \RuntimeException
-{
-}
+class UserNotFoundException extends \RuntimeException {}

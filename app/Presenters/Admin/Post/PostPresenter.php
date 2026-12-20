@@ -21,7 +21,6 @@ class PostPresenter extends Nette\Application\UI\Presenter
 {
     use RequireLoggedUser;
 
-
     public function __construct(
         private readonly Model\PostManager $postManager,
         private readonly Mail\Mailer $mailer,
@@ -60,29 +59,34 @@ class PostPresenter extends Nette\Application\UI\Presenter
 
     public function createComponentPostEditForm(): UI\Form
     {
-        $form = new UI\Form;
-        $form->addCheckbox('published', 'Publikováno')
+        $form = new UI\Form();
+        $form
+            ->addCheckbox('published', 'Publikováno')
             ->setOption('description', 'Skryjete-li příspěvek, bude jeho místo prázdné');
 
-        $form->addText('published_from', 'Publikováno od')
+        $form
+            ->addText('published_from', 'Publikováno od')
             ->setHtmlType('date')
             ->setOption(
                 'description',
-                'Před tímto časem se příspěvek nezobrazí. Nevyplňujte, nechcete-li plánovat zobrazení.'
+                'Před tímto časem se příspěvek nezobrazí. Nevyplňujte, nechcete-li plánovat zobrazení.',
             );
 
-        $form->addText('published_to', 'Publikováno do')
+        $form
+            ->addText('published_to', 'Publikováno do')
             ->setHtmlType('date')
             ->setOption(
                 'description',
                 'Po tomto čase se příspěvek nezobrazí (naposledy bude zobrazen před tímto datem).'
-                . ' Nevyplňujte, nechcete-li plánovat konec zobrazení.'
+                . ' Nevyplňujte, nechcete-li plánovat konec zobrazení.',
             );
 
-        $form->addTextArea('content_cs', 'Český obsah', null, 20)
+        $form
+            ->addTextArea('content_cs', 'Český obsah', null, 20)
             ->setHtmlAttribute('data-editor', 'jodit');
 
-        $form->addTextArea('content_en', 'Anglický obsah', null, 20)
+        $form
+            ->addTextArea('content_en', 'Anglický obsah', null, 20)
             ->setHtmlAttribute('data-editor', 'jodit');
 
         $form->addSubmit('send', 'Uložit');
@@ -108,7 +112,7 @@ class PostPresenter extends Nette\Application\UI\Presenter
             } elseif ($publishedFrom > $currentDate) {
                 $form->addError(
                     'Čas publikování je nastaven do budoucna, ale současně máte uvedeno, že se má nyní publikovat.'
-                    . ' Buď zrušte volbu publikovat a nebo smažte datum publikování.'
+                    . ' Buď zrušte volbu publikovat a nebo smažte datum publikování.',
                 );
             }
         }
@@ -116,7 +120,7 @@ class PostPresenter extends Nette\Application\UI\Presenter
         if ($values->published && $publishedTo && $publishedTo < $currentDate) {
             $form->addError(
                 'Čas konce publikování již nastal, ale současně máte uvedeno, že se má nyní publikovat.'
-                . ' Buď zrušte volbu publikovat a nebo smažte datum publikování.'
+                . ' Buď zrušte volbu publikovat a nebo smažte datum publikování.',
             );
         }
 
@@ -124,7 +128,7 @@ class PostPresenter extends Nette\Application\UI\Presenter
             return;
         }
 
-        $changes = new Post;
+        $changes = new Post();
         $changes->publishedFrom = $publishedFrom;
         $changes->publishedTo = $publishedTo;
         $changes->contentCs = $values->content_cs;
@@ -141,15 +145,16 @@ class PostPresenter extends Nette\Application\UI\Presenter
     private function sendChangeNotification(Post $post): void
     {
         $templateFile = __DIR__ . '/mail/changeNotificationMail.latte';
-        $latte = new Latte\Engine;
-        $mail = new Mail\Message;
+        $latte = new Latte\Engine();
+        $mail = new Mail\Message();
 
         $params = [
             'title' => "Změna na webu ikofein.cz ({$post->title})",
             'post' => $post,
         ];
 
-        $mail->setFrom('no-reply@ikofein.cz', 'Kofein automat')
+        $mail
+            ->setFrom('no-reply@ikofein.cz', 'Kofein automat')
             ->setSubject($params['title'])
             ->addTo('pan@jakubboucek.cz', 'Jakub Bouček')
             ->setHtmlBody($latte->renderToString($templateFile, $params));

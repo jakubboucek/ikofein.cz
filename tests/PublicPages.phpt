@@ -36,4 +36,4 @@ final class PublicPagesTest extends TestCase
     }
 }
 
-(new PublicPagesTest)->run();
+new PublicPagesTest()->run();

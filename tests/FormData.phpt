@@ -18,8 +18,7 @@ final class FormDataTest extends TestCase
 {
     public function __construct(
         private readonly Container $container,
-    ) {
-    }
+    ) {}
 
     /** @dataProvider forms */
     public function testMapping(string $presenterName, string $factory, string $dataClass, array $values): void
@@ -40,14 +39,22 @@ final class FormDataTest extends TestCase
     {
         return [
             ['Admin:Post', 'createComponentPostEditForm', PostEditFormData::class, [
-                'key' => 'lunch', 'published' => false, 'published_from' => '', 'published_to' => '',
-                'content_cs' => '', 'content_en' => 'English content',
+                'key' => 'lunch',
+                'published' => false,
+                'published_from' => '',
+                'published_to' => '',
+                'content_cs' => '',
+                'content_en' => 'English content',
             ]],
             ['Admin:Sign', 'createComponentSignInForm', SignInFormData::class, [
-                'email' => 'form-test@example.test', 'password' => 'Test-password!', 'remember' => false,
+                'email' => 'form-test@example.test',
+                'password' => 'Test-password!',
+                'remember' => false,
             ]],
             ['Admin:Sign', 'createComponentSetPasswordForm', SetPasswordFormData::class, [
-                'token' => 'test-token', 'password' => 'Long-test-password!', 'password2' => 'Long-test-password!',
+                'token' => 'test-token',
+                'password' => 'Long-test-password!',
+                'password2' => 'Long-test-password!',
             ]],
         ];
     }

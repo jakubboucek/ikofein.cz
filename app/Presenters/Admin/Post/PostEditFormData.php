@@ -13,6 +13,5 @@ final readonly class PostEditFormData
         public string $published_to,
         public string $content_cs,
         public string $content_en,
-    ) {
-    }
+    ) {}
 }

@@ -11,7 +11,7 @@ class Bootstrap
 {
     public static function boot(): Configurator
     {
-        $configurator = new Configurator;
+        $configurator = new Configurator();
 
         $configurator->setDebugMode(Detector::detect());
         $configurator->enableTracy(__DIR__ . '/../log', 'pan@jakubboucek.cz');
@@ -19,7 +19,8 @@ class Bootstrap
         $configurator->setTimeZone('Europe/Prague');
         $configurator->setTempDirectory(__DIR__ . '/../temp');
 
-        $configurator->createRobotLoader()
+        $configurator
+            ->createRobotLoader()
             ->addDirectory(__DIR__)
             ->register();
 

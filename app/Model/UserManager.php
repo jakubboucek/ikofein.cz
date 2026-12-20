@@ -26,8 +26,7 @@ class UserManager implements Nette\Security\Authenticator
     public function __construct(
         private readonly Explorer $database,
         private readonly Passwords $passwords,
-    ) {
-    }
+    ) {}
 
 
     /**
@@ -46,14 +45,14 @@ class UserManager implements Nette\Security\Authenticator
         } catch (UserNotFoundException) {
             throw new AuthenticationException(
                 'The email is incorrect',
-                self::IdentityNotFound
+                self::IdentityNotFound,
             );
         }
 
         if (!$this->passwords->verify($password, $row[self::ColumnPasswordHash])) {
             throw new AuthenticationException(
                 'The password is incorrect',
-                self::IdentityNotFound
+                self::IdentityNotFound,
             );
         }
 
@@ -61,19 +60,26 @@ class UserManager implements Nette\Security\Authenticator
             $row->update(
                 [
                     self::ColumnPasswordHash => $this->passwords->hash($password),
-                ]
+                ],
             );
         }
 
         $arr = $row->toArray();
-        unset($arr[self::ColumnPasswordHash], $arr['reset_hash'], $arr['reset_selector'], $arr['reset_expires_at'], $arr['reset_requested_at']);
+        unset(
+            $arr[self::ColumnPasswordHash],
+            $arr['reset_hash'],
+            $arr['reset_selector'],
+            $arr['reset_expires_at'],
+            $arr['reset_requested_at'],
+        );
         return new SimpleIdentity($row[self::ColumnId], $row[self::ColumnRole], $arr);
     }
 
 
     public function getUserByEmail(string $email): ActiveRow
     {
-        $row = $this->database
+        $row = $this
+            ->database
             ->table(self::TableName)
             ->where(self::ColumnEmail, $email)
             ->fetch();

@@ -23,18 +23,18 @@ final class Post implements Entity
 
     public function isPublished(?DateTimeImmutable $time = null): bool
     {
-        $time ??= new DateTimeImmutable;
+        $time ??= new DateTimeImmutable();
         return $this->publishedFrom !== null && !$this->isPlanned($time) && !$this->isExpired($time);
     }
 
     public function isPlanned(?DateTimeImmutable $time = null): bool
     {
-        return $this->publishedFrom !== null && $this->publishedFrom > ($time ?? new DateTimeImmutable);
+        return $this->publishedFrom !== null && $this->publishedFrom > ($time ?? new DateTimeImmutable());
     }
 
     public function isExpired(?DateTimeImmutable $time = null): bool
     {
-        return $this->publishedTo !== null && $this->publishedTo < ($time ?? new DateTimeImmutable);
+        return $this->publishedTo !== null && $this->publishedTo < ($time ?? new DateTimeImmutable());
     }
 
     public function getContent(string $language): string

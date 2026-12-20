@@ -81,19 +81,26 @@ class PostManager
     public function save(string $key, Post $changes): Post
     {
         $data = array_intersect_key($this->hydrator->toData($changes), array_flip([
-            'title', 'tech_note', 'content_cs', 'content_en', 'published_from', 'published_to',
+            'title',
+            'tech_note',
+            'content_cs',
+            'content_en',
+            'published_from',
+            'published_to',
         ]));
         if ($data === []) {
             return $this->getPostByKey($key);
         }
         $snapshot = $this->database->transaction(function () use ($key, $data): Post {
             $row = $this->database->query(
-                'SELECT * FROM post WHERE `key` = ? AND version = ? FOR UPDATE', $key, self::Current,
+                'SELECT * FROM post WHERE `key` = ? AND version = ? FOR UPDATE',
+                $key,
+                self::Current,
             )->fetch();
             if (!$row) {
                 throw new PostNotFoundException('Post not found', 404);
             }
-            $now = new DateTimeImmutable;
+            $now = new DateTimeImmutable();
             $data = [
                 'version' => self::Current,
                 'hash' => Random::generate(16),

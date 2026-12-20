@@ -109,12 +109,15 @@ class SignPresenter extends Nette\Application\UI\Presenter
 
     public function createComponentCancelResetForm(): UI\Form
     {
-        $form = new UI\Form;
+        $form = new UI\Form();
         $form->addHidden('token');
         $form->addSubmit('send', 'Zrušit žádost o změnu hesla');
         $form->onSuccess[] = function (UI\Form $form, ArrayHash $values): void {
             try {
-                $this->passwordReset->cancel($values['token'], $this->getHttpRequest()->getRemoteAddress() ?? 'unknown');
+                $this->passwordReset->cancel(
+                    $values['token'],
+                    $this->getHttpRequest()->getRemoteAddress() ?? 'unknown',
+                );
             } catch (InvalidPasswordResetException) {
                 // Cancellation is deliberately idempotent from the user's perspective.
             }
@@ -127,13 +130,15 @@ class SignPresenter extends Nette\Application\UI\Presenter
 
     public function createComponentSignInForm(): UI\Form
     {
-        $form = new UI\Form;
-        $form->addEmail('email', 'E-mail:')
+        $form = new UI\Form();
+        $form
+            ->addEmail('email', 'E-mail:')
             ->setRequired('E-mail musí být vyplněn')
             ->setHtmlAttribute('autofocus')
             ->setHtmlAttribute('autocomplete', 'username');
 
-        $form->addPassword('password', 'Heslo:')
+        $form
+            ->addPassword('password', 'Heslo:')
             ->setRequired('heslo musí být vyplněno')
             ->setHtmlAttribute('autocomplete', 'current-password');
 
@@ -169,8 +174,9 @@ class SignPresenter extends Nette\Application\UI\Presenter
 
     public function createComponentResetForm(): UI\Form
     {
-        $form = new UI\Form;
-        $form->addEmail('email', 'E-mail:')
+        $form = new UI\Form();
+        $form
+            ->addEmail('email', 'E-mail:')
             ->setRequired('E-mail musí být vyplněn')
             ->setHtmlAttribute('autofocus')
             ->setHtmlAttribute('autocomplete', 'email');
@@ -199,7 +205,7 @@ class SignPresenter extends Nette\Application\UI\Presenter
         }
         $this->flashMessage(
             'Pokud účet existuje a nebyl překročen limit žádostí, obdržíte e-mail s odkazem platným jednu hodinu. Nový odkaz nahrazuje předchozí.',
-            'success'
+            'success',
         );
         $this->redirect('this');
     }
@@ -207,16 +213,18 @@ class SignPresenter extends Nette\Application\UI\Presenter
 
     public function createComponentSetPasswordForm(): UI\Form
     {
-        $form = new UI\Form;
+        $form = new UI\Form();
         $form->addHidden('token');
 
-        $form->addPassword('password', 'Heslo:')
+        $form
+            ->addPassword('password', 'Heslo:')
             ->setRequired('Heslo musí být vyplněno')
             ->addRule(UI\Form::MinLength, 'Heslo musí mít alespoň %d znaků.', 9)
             ->setHtmlAttribute('autofocus')
             ->setHtmlAttribute('autocomplete', 'new-password');
 
-        $form->addPassword('password2', 'Heslo znovu:')
+        $form
+            ->addPassword('password2', 'Heslo znovu:')
             ->setRequired('Heslo musí být vyplněno')
             ->addRule(UI\Form::Equal, 'Hesla se neshodují', $form['password'])
             ->setHtmlAttribute('autocomplete', 'new-password');
@@ -235,14 +243,18 @@ class SignPresenter extends Nette\Application\UI\Presenter
     public function setPasswordFormSuccess(UI\Form $form, SetPasswordFormData $values): void
     {
         try {
-            $email = $this->passwordReset->complete($values->token, $values->password, $this->getHttpRequest()->getRemoteAddress() ?? 'unknown');
+            $email = $this->passwordReset->complete(
+                $values->token,
+                $values->password,
+                $this->getHttpRequest()->getRemoteAddress() ?? 'unknown',
+            );
         } catch (InvalidPasswordResetException $e) {
             $form->addError($e->getMessage());
             return;
         }
         $this->getUser()->logout(true);
         try {
-            $mail = (new Mail\Message)
+            $mail = new Mail\Message()
                 ->setFrom('no-reply@ikofein.cz', 'Kofein automat')
                 ->addTo($email)
                 ->setSubject('Heslo k webu ikofein.cz bylo změněno')
@@ -263,8 +275,8 @@ class SignPresenter extends Nette\Application\UI\Presenter
     private function sendChangeNotification(string $email, string $token): void
     {
         $templateFile = __DIR__ . '/mail/resetMail.latte';
-        $latte = new Latte\Engine;
-        $mail = new Mail\Message;
+        $latte = new Latte\Engine();
+        $mail = new Mail\Message();
 
         $abuseLink = new Nette\Http\UrlImmutable('mailto:pan@jakubboucek.cz')
             ->withQueryParameter('subject', 'Bounce: Remove unwanted notifications (ikofein.cz)')
@@ -277,12 +289,11 @@ class SignPresenter extends Nette\Application\UI\Presenter
             'abuseLink' => $abuseLink,
         ];
 
-        $mail->setFrom('no-reply@ikofein.cz', 'Kofein automat')
+        $mail
+            ->setFrom('no-reply@ikofein.cz', 'Kofein automat')
             ->setSubject($params['title'])
             ->addTo($email)
             ->setHtmlBody($latte->renderToString($templateFile, $params));
         $this->mailer->send($mail);
     }
-
-
 }

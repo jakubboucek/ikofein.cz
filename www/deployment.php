@@ -33,7 +33,7 @@ echo "OK\n";
 echo "    - Purging content of old tempDir at: '{$temporaryTempDir}': \n";
 $files = new RecursiveIteratorIterator(
     new RecursiveDirectoryIterator($temporaryTempDir, FilesystemIterator::SKIP_DOTS),
-    RecursiveIteratorIterator::CHILD_FIRST
+    RecursiveIteratorIterator::CHILD_FIRST,
 );
 
 foreach ($files as $fileinfo) {
@@ -46,7 +46,7 @@ foreach ($files as $fileinfo) {
     } elseif (!unlink($fileinfo->getRealPath())) {
         exit(
             "ERROR: Unable to delete file: {$fileinfo->getRealPath()}, error: "
-            . (error_get_last()['message'] ?? 'Unknown error')
+            . (error_get_last()['message'] ?? 'Unknown error'),
         );
     }
 }
@@ -72,4 +72,3 @@ if (!is_file($markerFile)) {
     exit("ERROR: " . (error_get_last()['message'] ?? 'Unknown error'));
 }
 echo "DONE\n\n";
-

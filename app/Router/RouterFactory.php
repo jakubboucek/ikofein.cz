@@ -11,18 +11,17 @@ class RouterFactory
 {
     use Nette\StaticClass;
 
-
     public static function createRouter(): RouteList
     {
-        $router = new RouteList;
+        $router = new RouteList();
 
         $router->addRoute(
             'admin/<presenter>/<action>',
             [
                 'module' => 'Admin',
                 'presenter' => 'Dashboard',
-                'action' => 'default'
-            ]
+                'action' => 'default',
+            ],
         );
 
         $router->addRoute('[<lang [a-z]{2}>/][<page=homepage>]', 'Static:default');

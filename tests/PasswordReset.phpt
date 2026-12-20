@@ -29,8 +29,7 @@ final class PasswordResetTest extends TestCase
 
     public function __construct(
         private readonly Container $container,
-    ) {
-    }
+    ) {}
 
     protected function setUp(): void
     {
@@ -41,13 +40,17 @@ final class PasswordResetTest extends TestCase
         $this->email = 'reset-test-' . $suffix . '@example.test';
         $this->ip = 'test-' . $suffix;
         $row = $this->db->table('user')->insert([
-            'email' => $this->email, 'name' => 'Reset integration test', 'role' => 'admin',
+            'email' => $this->email,
+            'name' => 'Reset integration test',
+            'role' => 'admin',
             'password' => $this->container->getByType(Passwords::class)->hash('Original-test-password!'),
         ]);
         $this->id = $row->id;
         $this->keys = array_map(fn(string $scope): string => hash('sha256', $scope), [
-            'request-ip:' . $this->ip, 'verify-ip:' . $this->ip,
-            'request-account:' . $this->id, 'request-account:missing-' . $this->email,
+            'request-ip:' . $this->ip,
+            'verify-ip:' . $this->ip,
+            'request-account:' . $this->id,
+            'request-account:missing-' . $this->email,
             'verify-ip:127.0.0.1',
         ]);
     }
@@ -95,7 +98,9 @@ final class PasswordResetTest extends TestCase
     public function invalidTokens(): array
     {
         return [
-            [''], ['malformed'], [str_repeat('a', 32) . '.' . str_repeat('a', 64)],
+            [''],
+            ['malformed'],
+            [str_repeat('a', 32) . '.' . str_repeat('a', 64)],
             [str_repeat('A', 22) . '=.' . str_repeat('A', 43)],
             [str_repeat('A', 22) . '.' . str_repeat('+', 43)],
             [str_repeat('A', 21) . 'B.' . str_repeat('A', 43)],
@@ -114,7 +119,10 @@ final class PasswordResetTest extends TestCase
     {
         $token = $this->issue();
         [$selector] = explode('.', $token);
-        Assert::exception(fn() => $this->reset->verify($selector . '.' . str_repeat('A', 43), $this->ip), InvalidPasswordResetException::class);
+        Assert::exception(
+            fn() => $this->reset->verify($selector . '.' . str_repeat('A', 43), $this->ip),
+            InvalidPasswordResetException::class,
+        );
         Assert::noError(fn() => $this->reset->verify($token, $this->ip));
     }
 
@@ -132,7 +140,10 @@ final class PasswordResetTest extends TestCase
         $last = strlen($parts[$part]) - 1;
         $index = strpos($alphabet, $parts[$part][$last]);
         $parts[$part][$last] = $alphabet[$index + 1];
-        Assert::exception(fn() => $this->reset->verify(implode('.', $parts), $this->ip), InvalidPasswordResetException::class);
+        Assert::exception(
+            fn() => $this->reset->verify(implode('.', $parts), $this->ip),
+            InvalidPasswordResetException::class,
+        );
         Assert::noError(fn() => $this->reset->verify($token, $this->ip));
     }
 
@@ -145,8 +156,15 @@ final class PasswordResetTest extends TestCase
     public function testExpiredToken(int $offset): void
     {
         $token = $this->issue();
-        $this->db->table('user')->wherePrimary($this->id)->update(['reset_expires_at' => gmdate('Y-m-d H:i:s', time() + $offset)]);
-        Assert::exception(fn() => $this->reset->complete($token, 'Expired-test-password!', $this->ip), InvalidPasswordResetException::class);
+        $this
+            ->db
+            ->table('user')
+            ->wherePrimary($this->id)
+            ->update(['reset_expires_at' => gmdate('Y-m-d H:i:s', time() + $offset)]);
+        Assert::exception(
+            fn() => $this->reset->complete($token, 'Expired-test-password!', $this->ip),
+            InvalidPasswordResetException::class,
+        );
         Assert::noError(fn() => $this->users->authenticate($this->email, 'Original-test-password!'));
     }
 
@@ -177,7 +195,10 @@ final class PasswordResetTest extends TestCase
         }
         $token = $this->issue();
         Assert::same($this->email, $this->reset->complete($token, 'Changed-test-password!', $this->ip));
-        Assert::exception(fn() => $this->reset->complete($token, 'Reused-test-password!', $this->ip), InvalidPasswordResetException::class);
+        Assert::exception(
+            fn() => $this->reset->complete($token, 'Reused-test-password!', $this->ip),
+            InvalidPasswordResetException::class,
+        );
         Assert::false($this->users->isIdentityCurrent($identity));
         Assert::noError(fn() => $this->users->authenticate($this->email, 'Changed-test-password!'));
         $row = $this->db->table('user')->get($this->id);
@@ -197,7 +218,11 @@ final class PasswordResetTest extends TestCase
         for ($i = 0; $i < $limit; $i++) {
             $this->clearCooldown();
             if ($clearAccountLimit) {
-                $this->db->table('password_reset_limit')->wherePrimary(hash('sha256', 'request-account:' . $this->id))->delete();
+                $this
+                    ->db
+                    ->table('password_reset_limit')
+                    ->wherePrimary(hash('sha256', 'request-account:' . $this->id))
+                    ->delete();
             }
             $this->issue();
         }
@@ -253,10 +278,13 @@ final class PasswordResetTest extends TestCase
             HttpAssert::fetch(
                 'http://localhost/admin/sign/' . $action . '?token=' . rawurlencode($token),
                 headers: ['Sec-Fetch-Site' => 'cross-site', 'Sec-Fetch-Mode' => 'navigate'],
-            )->expectCode(200)->expectHeader('Cache-Control', 'no-store')->expectHeader('Referrer-Policy', 'no-referrer');
+            )->expectCode(200)->expectHeader('Cache-Control', 'no-store')->expectHeader(
+                'Referrer-Policy',
+                'no-referrer',
+            );
             Assert::same(explode('.', $token)[0], $this->db->table('user')->get($this->id)->reset_selector);
         }
     }
 }
 
-(new PasswordResetTest($container))->run();
+new PasswordResetTest($container)->run();

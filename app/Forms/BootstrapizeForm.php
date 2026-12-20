@@ -31,15 +31,18 @@ class BootstrapizeForm
             } elseif ($control instanceof Controls\TextBase) {
                 $control->getControlPrototype()->addClass('form-control');
                 $control->getLabelPrototype()->addClass('form-label');
-            } elseif ($control instanceof Controls\SelectBox
-                || $control instanceof Controls\MultiSelectBox) {
+            } elseif (
+                $control instanceof Controls\SelectBox
+                || $control instanceof Controls\MultiSelectBox
+            ) {
                 $control->getControlPrototype()->addClass('form-select');
                 $control->getLabelPrototype()->addClass('form-label');
             } elseif ($control instanceof Controls\Checkbox) {
                 $control->getContainerPrototype()->setName('div')->addClass('form-check');
                 $control->getControlPrototype()->addClass('form-check-input');
                 $control->getLabelPrototype()->addClass('form-check-label');
-            } elseif ($control instanceof Controls\CheckboxList
+            } elseif (
+                $control instanceof Controls\CheckboxList
                 || $control instanceof Controls\RadioList
             ) {
                 $control->getSeparatorPrototype()->setName('div')->addClass('form-check');
