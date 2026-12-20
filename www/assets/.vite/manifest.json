@@ -18,7 +18,7 @@
     "name": "preload-helper"
   },
   "admin.js": {
-    "file": "admin-BJbb51FY.js",
+    "file": "admin-CiCRc3oP.js",
     "name": "admin",
     "src": "admin.js",
     "isEntry": true,
@@ -33,7 +33,7 @@
     ]
   },
   "editor.js": {
-    "file": "editor-DNLA1RjV.js",
+    "file": "editor-DQHoCxCb.js",
     "name": "editor",
     "src": "editor.js",
     "isDynamicEntry": true,
@@ -45,7 +45,7 @@
     ]
   },
   "front.js": {
-    "file": "front-BLrnrKny.js",
+    "file": "front-B_TKvMUP.js",
     "name": "front",
     "src": "front.js",
     "isEntry": true,
