@@ -26,6 +26,7 @@
     },
     "require-dev": {
         "ext-curl": "*",
+        "dresscode/dresscode": "^1.5@dev",
         "ergebnis/composer-normalize": "^2.44",
         "nette/phpstan-rules": "^1.0",
         "nette/tester": "^2.6",
@@ -50,6 +51,8 @@
         "sort-packages": true
     },
     "scripts": {
+        "cs": "dresscode check",
+        "cs:fix": "dresscode fix",
         "latte-lint": "latte-lint app",
         "phpstan": "phpstan analyse -c phpstan.neon --level 8 app",
         "test": "tester -s tests"

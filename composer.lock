@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "770806fe43bd1c8f8efd6f059f92f542",
+    "content-hash": "5d38d5472ba5d9bb9b0a1d929004f6e8",
     "packages": [
         {
             "name": "jakubboucek/hydrator",
@@ -1620,6 +1620,171 @@
     ],
     "packages-dev": [
         {
+            "name": "composer/semver",
+            "version": "3.6.2",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/composer/semver.git",
+                "reference": "b3f93f75858c53e9f064d1eacc6a8a00949ea643"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/composer/semver/zipball/b3f93f75858c53e9f064d1eacc6a8a00949ea643",
+                "reference": "b3f93f75858c53e9f064d1eacc6a8a00949ea643",
+                "shasum": ""
+            },
+            "require": {
+                "php": "^5.3.2 || ^7.0 || ^8.0"
+            },
+            "require-dev": {
+                "phpstan/phpstan": "^1.11",
+                "symfony/phpunit-bridge": "^3 || ^7"
+            },
+            "type": "library",
+            "extra": {
+                "branch-alias": {
+                    "dev-main": "3.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Composer\\Semver\\": "src"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Nils Adermann",
+                    "email": "naderman@naderman.de",
+                    "homepage": "http://www.naderman.de"
+                },
+                {
+                    "name": "Jordi Boggiano",
+                    "email": "j.boggiano@seld.be",
+                    "homepage": "http://seld.be"
+                },
+                {
+                    "name": "Rob Bast",
+                    "email": "rob.bast@gmail.com",
+                    "homepage": "http://robbast.nl"
+                }
+            ],
+            "description": "Version comparison library that offers utilities, version constraint parsing and validation.",
+            "keywords": [
+                "semantic",
+                "semver",
+                "validation",
+                "versioning"
+            ],
+            "support": {
+                "irc": "ircs://irc.libera.chat:6697/composer",
+                "issues": "https://github.com/composer/semver/issues",
+                "source": "https://github.com/composer/semver/tree/3.6.2"
+            },
+            "funding": [
+                {
+                    "url": "https://packagist.com",
+                    "type": "custom"
+                },
+                {
+                    "url": "https://github.com/composer",
+                    "type": "github"
+                }
+            ],
+            "time": "2026-12-15T21:34:37+00:00",
+            "published-time": "2026-12-15T21:35:17+00:00"
+        },
+        {
+            "name": "dresscode/dresscode",
+            "version": "dev-master",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/dg/dresscode.git",
+                "reference": "0439afa243b8a5a0198dc844ba9ed6e155f32c72"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/dg/dresscode/zipball/0439afa243b8a5a0198dc844ba9ed6e155f32c72",
+                "reference": "0439afa243b8a5a0198dc844ba9ed6e155f32c72",
+                "shasum": ""
+            },
+            "require": {
+                "composer/semver": "^3.4",
+                "nette/command-line": "^2.0.1",
+                "nette/neon": "^4.0",
+                "nette/schema": "^1.4 || ^2.0",
+                "nette/utils": "^4.1",
+                "php": "8.4 - 8.6",
+                "phpstan/phpdoc-parser": "^2.4",
+                "phpsyntax/phpsyntax": "^1.0.1"
+            },
+            "conflict": {
+                "phpstan/phpstan": "<2.3.4"
+            },
+            "require-dev": {
+                "nette/phpstan-rules": "^1.0",
+                "nette/tester": "^2.7",
+                "phpstan/extension-installer": "^1.4",
+                "phpstan/phpstan": "^2.4",
+                "tracy/tracy": "^2.12"
+            },
+            "default-branch": true,
+            "bin": [
+                "bin/dresscode"
+            ],
+            "type": "library",
+            "extra": {
+                "branch-alias": {
+                    "dev-master": "1.5-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "DressCode\\": "src"
+                },
+                "classmap": [
+                    "src/"
+                ]
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "David Grudl",
+                    "homepage": "https://davidgrudl.com"
+                }
+            ],
+            "description": "👔 DressCode: checks and fixes PHP coding style, and upgrades code to newer PHP and to new versions of libraries. Built on a lossless syntax tree, so it changes only what it touches. PER Coding Style, PSR-12, Nette, Symfony and Laravel.",
+            "homepage": "https://dresscode.run",
+            "keywords": [
+                "Code style",
+                "Coding Standard",
+                "deprecations",
+                "fixer",
+                "formatter",
+                "linter",
+                "modernization",
+                "per-cs",
+                "php-cs-fixer",
+                "phpcs",
+                "psr-12",
+                "rector",
+                "refactoring",
+                "upgrade"
+            ],
+            "support": {
+                "issues": "https://github.com/dg/dresscode/issues",
+                "source": "https://github.com/dg/dresscode/tree/master"
+            },
+            "time": "2026-12-15T14:38:01+00:00",
+            "published-time": "2026-12-15T14:41:26+00:00"
+        },
+        {
             "name": "ergebnis/composer-normalize",
             "version": "2.59.0",
             "source": {
@@ -2318,6 +2483,76 @@
             "published-time": "2025-09-14T11:32:17+00:00"
         },
         {
+            "name": "nette/command-line",
+            "version": "v2.0.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/nette/command-line.git",
+                "reference": "971aaac555d19ccf15b6cc938eeb951c525a348b"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/nette/command-line/zipball/971aaac555d19ccf15b6cc938eeb951c525a348b",
+                "reference": "971aaac555d19ccf15b6cc938eeb951c525a348b",
+                "shasum": ""
+            },
+            "require": {
+                "php": "8.2 - 8.6"
+            },
+            "require-dev": {
+                "nette/phpstan-rules": "^1.0",
+                "nette/tester": "^2.5",
+                "phpstan/extension-installer": "^1.4@stable",
+                "phpstan/phpstan": "^2.1@stable",
+                "tracy/tracy": "^2.9"
+            },
+            "type": "library",
+            "extra": {
+                "branch-alias": {
+                    "dev-master": "2.0-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Nette\\": "src"
+                },
+                "classmap": [
+                    "src/"
+                ]
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "BSD-3-Clause",
+                "GPL-2.0-only",
+                "GPL-3.0-only"
+            ],
+            "authors": [
+                {
+                    "name": "David Grudl",
+                    "homepage": "https://davidgrudl.com"
+                }
+            ],
+            "description": "💻 Nette Command Line: turns a PHP script into a proper command-line tool in a few lines. Options, arguments and commands are parsed and checked, help and errors come for free, colors turn off in a pipe. No dependencies.",
+            "homepage": "https://doc.nette.org/command-line",
+            "keywords": [
+                "arguments",
+                "argv",
+                "cli",
+                "command line",
+                "console",
+                "getopt",
+                "nette",
+                "options",
+                "symfony console"
+            ],
+            "support": {
+                "issues": "https://github.com/nette/command-line/issues",
+                "source": "https://github.com/nette/command-line/tree/v2.0.1"
+            },
+            "time": "2026-12-03T02:29:56+00:00",
+            "published-time": "2026-12-03T02:33:47+00:00"
+        },
+        {
             "name": "nette/phpstan-rules",
             "version": "v1.0.8",
             "source": {
@@ -2465,6 +2700,54 @@
             "published-time": "2026-10-26T22:24:27+00:00"
         },
         {
+            "name": "phpstan/phpdoc-parser",
+            "version": "2.6.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/phpstan/phpdoc-parser.git",
+                "reference": "1bc0488cf416c438c4b2194bebf57840f16c1eb6"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/phpstan/phpdoc-parser/zipball/1bc0488cf416c438c4b2194bebf57840f16c1eb6",
+                "reference": "1bc0488cf416c438c4b2194bebf57840f16c1eb6",
+                "shasum": ""
+            },
+            "require": {
+                "php": "^7.4 || ^8.0"
+            },
+            "require-dev": {
+                "doctrine/annotations": "^2.0",
+                "nikic/php-parser": "^5.3.0",
+                "php-parallel-lint/php-parallel-lint": "^1.2",
+                "phpstan/extension-installer": "^1.0",
+                "phpstan/phpstan": "^2.0",
+                "phpstan/phpstan-phpunit": "^2.0",
+                "phpstan/phpstan-strict-rules": "^2.0",
+                "phpunit/phpunit": "^9.6",
+                "symfony/process": "^5.2"
+            },
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "PHPStan\\PhpDocParser\\": [
+                        "src/"
+                    ]
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "description": "PHPDoc parser with support for nullable, intersection and generic types",
+            "support": {
+                "issues": "https://github.com/phpstan/phpdoc-parser/issues",
+                "source": "https://github.com/phpstan/phpdoc-parser/tree/2.6.1"
+            },
+            "time": "2026-12-03T16:54:54+00:00",
+            "published-time": "2026-12-03T17:01:37+00:00"
+        },
+        {
             "name": "phpstan/phpstan",
             "version": "2.4.0",
             "dist": {
@@ -2580,11 +2863,88 @@
             },
             "time": "2026-12-03T16:53:51+00:00",
             "published-time": "2026-12-03T16:59:31+00:00"
+        },
+        {
+            "name": "phpsyntax/phpsyntax",
+            "version": "v1.0.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/phpsyntax/phpsyntax.git",
+                "reference": "0076053a9da95a87a422cbcfa20e58a4f0405ce2"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/phpsyntax/phpsyntax/zipball/0076053a9da95a87a422cbcfa20e58a4f0405ce2",
+                "reference": "0076053a9da95a87a422cbcfa20e58a4f0405ce2",
+                "shasum": ""
+            },
+            "require": {
+                "ext-tokenizer": "*",
+                "php": "8.4 - 8.6"
+            },
+            "require-dev": {
+                "nette/phpstan-rules": "^1.0",
+                "nette/tester": "^2.6",
+                "nikic/php-parser": "^5.0",
+                "phpstan/extension-installer": "^1.4",
+                "phpstan/phpstan": "^2.2",
+                "tracy/tracy": "^2.12"
+            },
+            "bin": [
+                "bin/phpsyntax"
+            ],
+            "type": "library",
+            "extra": {
+                "branch-alias": {
+                    "dev-master": "1.0-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "PhpSyntax\\": "src"
+                },
+                "classmap": [
+                    "src/"
+                ]
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "David Grudl",
+                    "homepage": "https://davidgrudl.com"
+                }
+            ],
+            "description": "🌳 PhpSyntax: a lossless concrete syntax tree (CST) for PHP. Every token, space and comment is kept, so the tree prints back byte for byte and a tool changes only what it touches. Comes with a mutation API for refactoring tools and formatters.",
+            "homepage": "https://phpsyntax.deegee.dev",
+            "keywords": [
+                "ast",
+                "code generation",
+                "cst",
+                "lexer",
+                "lossless",
+                "parser",
+                "php-parser",
+                "refactoring",
+                "static analysis",
+                "syntax tree",
+                "tokenizer"
+            ],
+            "support": {
+                "issues": "https://github.com/phpsyntax/phpsyntax/issues",
+                "source": "https://github.com/phpsyntax/phpsyntax/tree/v1.0.1"
+            },
+            "time": "2026-11-15T21:02:56+00:00",
+            "published-time": "2026-11-15T21:45:24+00:00"
         }
     ],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {},
+    "stability-flags": {
+        "dresscode/dresscode": 20
+    },
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {

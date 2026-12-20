@@ -62,6 +62,7 @@ docker compose exec web php --version
 docker compose exec web composer check-platform-reqs
 docker compose exec web composer phpstan
 docker compose exec web composer latte-lint
+docker compose exec web composer cs
 docker compose logs --tail=100 web mysqldb
 docker compose stop
 ```
@@ -74,7 +75,9 @@ PHPStan 2 používá úroveň 8 nad `app/`. V `phpstan.neon` se ručně načíta
 
 Lokální databáze obsahuje testovací data, která lze při testování měnit. Samostatná další testovací databáze není nutná. PHPStan databázi nepotřebuje.
 
-PHPStan a Tester jsou vývojové závislosti. Po instalaci s `--no-dev` je pro lokální kontroly obnov příkazem `docker compose exec web composer install`. Úrovně PHPStanu vyšší než 8 nejsou součástí projektové kontroly.
+Styl PHP kódu hlídá DressCode podle `dresscode.neon`: standard `perCs` (PER Coding Style, čtyři mezery), konstanty v PascalCase a povinné `declare(strict_types=1)`. Kontroluje `app/`, `tests/` (včetně `.phpt`), `www/index.php` a `www/deployment.php`. `composer cs` porušení vypíše, `composer cs:fix` je opraví. Další sady pravidel se přidávají postupně. DressCode se instaluje ve vývojové verzi (`^1.5@dev`).
+
+PHPStan, DressCode a Tester jsou vývojové závislosti. Po instalaci s `--no-dev` je pro lokální kontroly obnov příkazem `docker compose exec web composer install`. Úrovně PHPStanu vyšší než 8 nejsou součástí projektové kontroly.
 
 HTTP integrační testy vyžadují běžící Apache ve službě `web` a rozšíření `curl`. Zevnitř kontejneru volají `http://localhost` (port 80). Ověřují ochranu formuláře proti cizímu originu, fallback `_nss` pro starší prohlížeče a otevření resetovacích odkazů bez spotřebování tokenu. Rozšíření `curl` je vývojový požadavek Composeru; projektový PHP image jej obsahuje.
 

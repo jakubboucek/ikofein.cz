@@ -1,0 +1,24 @@
+use:
+    - perCs
+
+typeAnalysis: phpstan
+nameResolution: certain
+cacheDir: temp/dresscode
+
+file:
+    lineEnding: LF
+    strictTypes:
+        declaration: required
+
+naming:
+    constant: PascalCase
+
+paths:
+    - app
+    - tests
+    - www/index.php
+    - www/deployment.php
+
+fileExtensions:
+    - php
+    - phpt

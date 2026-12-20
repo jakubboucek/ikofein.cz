@@ -28,6 +28,6 @@ Web restaurace Kofein používá PHP 8.5, Nette Application/Forms 3.3, Nette HTT
 - Obsah má aktivní verzi `current` a historické kopie. Zachovej historii a invalidaci cache při změnách modelu `PostManager`.
 - `App\Entity\Post` slouží i pro partial update: nepřidávej výchozí hodnoty vlastností a šablonám předávej pouze úplně hydratované entity. Viz [datový model](docs/architektura.md#obsah-a-databáze).
 - Lokální databáze je testovací a její data lze při testování libovolně měnit; další testovací databáze není nutná.
-- SQL migrace jsou v `migrations/structures/`, integrační testy `Nette\Tester\TestCase` v `tests/` (spuštění `composer test` v Dockeru). Kompletní výchozí schéma ani seed nejsou v repozitáři. Frontend se ověřuje buildem a v Chrome; PHPStan se spouští pomocí Composeru.
+- SQL migrace jsou v `migrations/structures/`, integrační testy `Nette\Tester\TestCase` v `tests/` (spuštění `composer test` v Dockeru). Kompletní výchozí schéma ani seed nejsou v repozitáři. Frontend se ověřuje buildem a v Chrome; PHPStan a kontrola stylu DressCode (`composer cs`, oprava `composer cs:fix`) se spouštějí pomocí Composeru.
 - Uložení obsahu i obnova hesla odesílají e-mail přes Nette Mailer. Výchozí SMTP míří do lokálního MailDev (`http://localhost:1080/`); produkční konfigurace přepíná na sendmail pomocí `mail.smtp: false`.
 - Nasazovací skripty pracují s produkcí, včetně mazání vzdálených souborů.
